@@ -1,6 +1,3 @@
-"""
-Bullet entity - Mermi
-"""
 import pygame
 import numpy as np
 from game.managers.config_manager import config

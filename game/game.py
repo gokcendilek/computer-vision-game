@@ -1,6 +1,3 @@
-"""
-Game class - Ana oyun mantığı
-"""
 import pygame
 import cv2
 import numpy as np
@@ -70,16 +67,6 @@ class Game:
             self.gesture_smoother = GestureSmoother(alpha=smoothing_alpha, min_movement_threshold=min_threshold)
         
     def handle_hand_gesture(self, hand_landmarks, frame_width):
-        """MediaPipe el landmark'larını işler ve oyuncu pozisyonunu günceller
-        
-        MediaPipe'dan gelen ham pozisyon verileri smoothing filtresinden geçirilir
-        ve daha akıcı bir kontrol deneyimi sağlanır. Hızlı hareketler için
-        dinamik threshold kullanılır.
-        
-        Args:
-            hand_landmarks: MediaPipe HandLandmarks objesi
-            frame_width: Kamera frame genişliği (piksel)
-        """
         if hand_landmarks is None:
             return
             
@@ -483,7 +470,6 @@ class Game:
         pygame.display.flip()
     
     def set_camera_frame(self, frame):
-        """Kamera frame'ini pygame surface'e çevir ve sakla"""
         if frame is None:
             self.camera_surface = None
             return

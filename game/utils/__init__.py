@@ -1,6 +1,3 @@
-"""
-Utils modülü
-"""
 from game.utils.constants import *
 from game.utils.logger import GameLogger, logger
 from game.utils.graphics_helper import GraphicsHelper

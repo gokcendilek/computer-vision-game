@@ -1,6 +1,3 @@
-"""
-Particle System - Parçacık sistemi
-"""
 import pygame
 import numpy as np
 import random
@@ -55,7 +52,6 @@ class ParticleSystem:
         self.init_stars()
         
     def init_stars(self):
-        """Arka plan yıldızlarını oluştur"""
         star_count = config.get('particles', 'star_count')
         for _ in range(star_count):
             self.stars.append({
@@ -67,7 +63,6 @@ class ParticleSystem:
             })
     
     def update_stars(self):
-        """Yıldızları güncelle"""
         for star in self.stars:
             star['y'] += star['speed']
             if star['y'] > GAME_HEIGHT:
@@ -75,7 +70,6 @@ class ParticleSystem:
                 star['x'] = random.randint(0, GAME_WIDTH)
     
     def draw_stars(self, screen):
-        """Yıldızları çiz"""
         for star in self.stars:
             color = (star['brightness'], star['brightness'], star['brightness'])
             pygame.draw.circle(screen, color, (int(star['x']), int(star['y'])), star['size'])
@@ -83,7 +77,6 @@ class ParticleSystem:
     def add_explosion(self, x, y, color=RED, count=None, size_range=(3, 8)):
         if count is None:
             count = config.get('particles', 'explosion_particle_count')
-        """Gelişmiş patlama efekti"""
         for _ in range(count):
             angle = random.uniform(0, 2 * np.pi)
             speed = random.uniform(3, 12)
@@ -95,7 +88,6 @@ class ParticleSystem:
             self.particles.append(Particle(x, y, color, (vx, vy), lifetime, particle_size, trail))
     
     def add_sparkle(self, x, y, color=GOLD, count=None):
-        """Parlama efekti"""
         if count is None:
             count = config.get('particles', 'sparkle_particle_count')
         for _ in range(count):

@@ -1,6 +1,3 @@
-"""
-Yüksek skor yönetimi
-"""
 import os
 import json
 import time
@@ -10,13 +7,11 @@ config = ConfigManager()
 
 
 class HighScoreManager:
-    """Yüksek skor yöneticisi"""
     def __init__(self, filename='high_scores.json'):
         self.filename = filename
         self.scores = self.load_scores()
         
     def load_scores(self):
-        """Skorları dosyadan yükler"""
         if os.path.exists(self.filename):
             try:
                 with open(self.filename, 'r', encoding='utf-8') as f:
@@ -29,7 +24,6 @@ class HighScoreManager:
         return []
     
     def save_scores(self):
-        """Skorları dosyaya kaydeder"""
         try:
             with open(self.filename, 'w', encoding='utf-8') as f:
                 json.dump(self.scores, f, indent=2, ensure_ascii=False)
@@ -37,7 +31,6 @@ class HighScoreManager:
             print(f"Skor kaydetme hatası: {e}")
     
     def add_score(self, score, level):
-        """Yeni skor ekler"""
         self.scores.append({'score': score, 'level': level, 'date': time.strftime('%Y-%m-%d %H:%M:%S')})
         self.scores.sort(key=lambda x: x['score'], reverse=True)
         max_records = config.get('high_scores', 'max_records')
@@ -45,6 +38,5 @@ class HighScoreManager:
         self.save_scores()
     
     def get_high_score(self):
-        """En yüksek skoru döndürür"""
         return self.scores[0]['score'] if self.scores else 0
 

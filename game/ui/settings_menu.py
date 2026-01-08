@@ -1,6 +1,3 @@
-"""
-SettingsMenu UI - Ayarlar menüsü
-"""
 import pygame
 from game.utils.constants import *
 from game.utils.graphics_helper import GraphicsHelper

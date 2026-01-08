@@ -1,6 +1,3 @@
-"""
-Menu UI - Ana menü
-"""
 import pygame
 import numpy as np
 from game.utils.constants import *

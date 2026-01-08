@@ -1,13 +1,9 @@
-"""
-Asset yönetimi (ses, görsel dosyaları)
-"""
 import os
 import pygame
 from game.utils.logger import logger
 
 
 class AssetManager:
-    """Oyun asset'lerini (ses, görsel) yükler ve yönetir"""
     def __init__(self, assets_dir='assets'):
         self.assets_dir = assets_dir
         self.sounds = {}
@@ -16,16 +12,13 @@ class AssetManager:
         self._load_assets()
     
     def _get_asset_path(self, *path_parts):
-        """Asset dosya yolunu oluşturur"""
         return os.path.join(self.assets_dir, *path_parts)
     
     def _load_assets(self):
-        """Tüm asset'leri yükler"""
         self._load_sounds()
         self._load_images()
     
     def _load_sounds(self):
-        """Ses dosyalarını yükler"""
         sounds_dir = self._get_asset_path('sounds')
         if not os.path.exists(sounds_dir):
             return
@@ -46,7 +39,6 @@ class AssetManager:
                     logger.warning(f"Ses dosyası yüklenemedi: {filename} - {e}")
     
     def _load_images(self):
-        """Görsel dosyalarını yükler"""
         images_dir = self._get_asset_path('images')
         if not os.path.exists(images_dir):
             return
@@ -90,18 +82,14 @@ class AssetManager:
                         logger.warning(f"Arka plan yüklenemedi: {filename} - {e}")
     
     def get_sound(self, name):
-        """Ses dosyasını döndürür"""
         return self.sounds.get(name)
     
     def get_image(self, name):
-        """Görsel dosyasını döndürür"""
         return self.images.get(name)
     
     def has_sound(self, name):
-        """Ses dosyasının yüklü olup olmadığını kontrol eder"""
         return name in self.sounds
     
     def has_image(self, name):
-        """Görsel dosyasının yüklü olup olmadığını kontrol eder"""
         return name in self.images
 

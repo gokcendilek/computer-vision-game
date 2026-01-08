@@ -67,7 +67,6 @@ class SoundManager:
             pass
     
     def generate_beep(self, frequency, duration):
-        """Basit bip sesi oluştur"""
         sample_rate = 22050
         frames = int(duration * sample_rate)
         arr = np.zeros((frames, 2))
@@ -78,7 +77,6 @@ class SoundManager:
         return arr.astype(np.int16)
     
     def generate_noise(self, duration):
-        """Patlama sesi için gürültü"""
         sample_rate = 22050
         frames = int(duration * sample_rate)
         arr = np.random.randint(-4096, 4096, (frames, 2), dtype=np.int16)

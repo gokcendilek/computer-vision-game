@@ -1,6 +1,3 @@
-"""
-Player entity - Oyuncu
-"""
 import pygame
 import random
 from game.managers.config_manager import config

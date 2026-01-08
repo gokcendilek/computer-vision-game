@@ -1,11 +1,7 @@
-"""
-Font cache sistemi
-"""
 import pygame
 
 
 class FontCache:
-    """Font'ları cache'leyerek performansı artırır"""
     _cache = {}
     
     @classmethod

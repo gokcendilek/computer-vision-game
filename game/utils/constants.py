@@ -1,6 +1,3 @@
-"""
-Oyun sabitleri ve enum'lar
-"""
 from enum import Enum
 
 WHITE = (255, 255, 255)

@@ -1,6 +1,3 @@
-"""
-Oyun sabitleri (config'den yüklenen değerler)
-"""
 def _get_config():
     from game.managers.config_manager import config
     return config

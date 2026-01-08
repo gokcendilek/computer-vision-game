@@ -1,6 +1,3 @@
-"""
-Kamera işleme sistemi (thread-safe buffer ve camera thread)
-"""
 import cv2
 import threading
 import time
@@ -21,7 +18,6 @@ CAMERA_FPS = config.get('display', 'camera_fps')
 
 
 class CameraBuffer:
-    """Thread-safe kamera frame buffer"""
     def __init__(self):
         self.lock = threading.Lock()
         self.frame = None
@@ -38,7 +34,6 @@ class CameraBuffer:
 
 
 def camera_thread(camera_buffer, cap, stop_event):
-    """Kamera işleme thread'i"""
     while not stop_event.is_set():
         ret, frame = cap.read()
         if not ret:

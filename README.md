@@ -176,9 +176,22 @@ Görselleri `assets/images/sprites/` klasörüne ekleyin. Detaylar için `assets
 - **Minimum Threshold**: Küçük titreşimler filtrelenir (varsayılan 2 piksel), gereksiz hareketler önlenir
 
 **Hata Toleransı:**
-- **Gesture Smoothing**: MediaPipe çıktılarındaki gürültüyü azaltır (EMA filter)
-- **Confidence Scores**: MediaPipe güven skorları ile düşük kaliteli algılamalar filtrelenebilir
+- **Gesture Smoothing**: MediaPipe çıktılarındaki gürültüyü azaltır (EMA filter, alpha=0.85)
+- **Confidence Scores**: MediaPipe güven skorları ile düşük kaliteli algılamalar filtrelenebilir (min_detection_confidence: 0.6, min_tracking_confidence: 0.4)
+- **Minimum Threshold**: Küçük titreşimler filtrelenir (2 piksel), gereksiz hareketler önlenir
 - **Missing Hand Handling**: El algılanamazsa oyuncu pozisyonu korunur (son bilinen pozisyon)
+
+**MediaPipe Config (config.json):**
+```json
+{
+  "mediapipe": {
+    "static_image_mode": false,
+    "max_num_hands": 1,
+    "min_detection_confidence": 0.6,
+    "min_tracking_confidence": 0.4
+  }
+}
+```
 
 Detaylı teknik bilgi için `ARCHITECTURE.md` dosyasına bakın.
 
@@ -194,19 +207,36 @@ Detaylı teknik bilgi için `ARCHITECTURE.md` dosyasına bakın.
 ### Performans Optimizasyonları
 
 **Threading Kullanımı:**
-- Kamera işleme ayrı bir thread'de çalışır (daemon thread)
-- Ana oyun döngüsü bloklanmaz, 60 FPS korunur
-- Thread-safe `CameraBuffer` ile veri paylaşımı
-- MediaPipe C++ backend kullanır (Python GIL bypass)
 
-**Threading vs Async vs Multiprocessing:**
+**Avantajlar:**
+- ✅ Kamera işleme ayrı bir thread'de çalışır (daemon thread, ~30 FPS)
+- ✅ Ana oyun döngüsü bloklanmaz, 60 FPS korunur
+- ✅ Thread-safe `CameraBuffer` ile veri paylaşımı
+- ✅ MediaPipe C++ backend kullanır (Python GIL bypass)
+- ✅ Basit implementasyon ve bakım kolaylığı
+- ✅ Pygame ile uyumlu
+
+**Dezavantajlar:**
+- ❌ Python GIL nedeniyle CPU-bound işlemlerde gerçek paralellik yok
+- ❌ Frame kopyalama gerekir (bellek kullanımı)
+- ❌ Synchronization overhead (lock mekanizması)
+- ❌ Thread debugging zorluğu
+
+**Performans Metrikleri:**
+- Kamera Thread: ~30 FPS
+- Ana Thread (Oyun): ~60 FPS
+- CPU Kullanımı: %20-40 (tek çekirdek)
+- Gecikme: ~33ms (kamera FPS'den kaynaklı)
+
+**Neden Threading?**
 Bu proje için **Threading** en uygun seçenektir çünkü:
 - MediaPipe C++ backend kullanır (GIL etkisi minimal)
 - Kamera I/O blocking değil
 - Basit ve bakımı kolay
 - Pygame ile uyumlu
+- Async ve Multiprocessing bu proje için gereksiz karmaşıklık
 
-Detaylı karşılaştırma ve performans analizi için `ARCHITECTURE.md` dosyasına bakın.
+Detaylı karşılaştırma, performans analizi ve alternatif yaklaşımlar için `ARCHITECTURE.md` dosyasına bakın.
 
 ### Design Patterns
 - **Singleton**: ConfigManager, GameLogger

@@ -1,13 +1,9 @@
-"""
-Konfigürasyon yönetimi
-"""
 import json
 from typing import Dict, Any
 from game.utils.logger import logger
 
 
 class ConfigManager:
-    """Oyun ayarlarını JSON dosyasından yükler ve yönetir"""
     _instance = None
     _config = None
     
@@ -18,7 +14,6 @@ class ConfigManager:
         return cls._instance
     
     def _load_config(self, config_file: str):
-        """JSON konfigürasyon dosyasını yükler"""
         try:
             with open(config_file, 'r', encoding='utf-8') as f:
                 self._config = json.load(f)
@@ -28,7 +23,6 @@ class ConfigManager:
             self._config = self._get_default_config()
     
     def _get_default_config(self) -> Dict[str, Any]:
-        """Varsayılan konfigürasyon değerleri"""
         return {
             "display": {
                 "game_width": 800,
@@ -94,16 +88,6 @@ class ConfigManager:
         }
     
     def get(self, *keys, default=None):
-        """İç içe geçmiş konfigürasyon değerlerine erişim sağlar
-        
-        Args:
-            *keys: İç içe geçmiş key'ler (örn: 'display', 'fps')
-            default: Değer bulunamazsa döndürülecek varsayılan değer
-            
-        Örnek: 
-            config.get('display', 'fps') -> 60
-            config.get('gesture_smoothing', 'alpha', default=0.7) -> 0.7 (eğer yoksa)
-        """
         value = self._config
         for key in keys:
             if isinstance(value, dict):
@@ -115,11 +99,9 @@ class ConfigManager:
         return value if value is not None else default
     
     def get_all(self) -> Dict[str, Any]:
-        """Tüm konfigürasyonu döndürür"""
         return self._config.copy()
     
     def reload(self, config_file='config.json'):
-        """Konfigürasyonu yeniden yükler"""
         self._load_config(config_file)
 
 config = ConfigManager()

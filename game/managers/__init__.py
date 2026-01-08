@@ -1,6 +1,3 @@
-"""
-Managers modülü
-"""
 from game.managers.config_manager import ConfigManager, config
 from game.managers.asset_manager import AssetManager
 from game.managers.sound_manager import SoundManager

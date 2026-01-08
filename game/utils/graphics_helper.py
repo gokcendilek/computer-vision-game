@@ -1,15 +1,9 @@
-"""
-Grafik yardımcı fonksiyonları
-"""
 import pygame
 
 
 class GraphicsHelper:
-    """Grafik yardımcı fonksiyonları (gradient, glow, shadow efektleri)"""
-    
     @staticmethod
     def draw_gradient_rect(surface, color1, color2, rect, vertical=True):
-        """Gradyan dikdörtgen çizer"""
         if vertical:
             for y in range(rect.height):
                 ratio = y / rect.height
@@ -31,18 +25,6 @@ class GraphicsHelper:
     
     @staticmethod
     def draw_text_with_shadow(surface, text, font, color, pos, shadow_color=(0, 0, 0), shadow_offset=2, center=False):
-        """Gölgeli metin çizer
-        
-        Args:
-            surface: Pygame surface
-            text: Metin
-            font: Pygame font
-            color: Metin rengi
-            pos: Pozisyon (x, y) tuple
-            shadow_color: Gölge rengi
-            shadow_offset: Gölge offset
-            center: Eğer True ise, pos center pozisyonu olarak kullanılır
-        """
         text_surface = font.render(text, True, shadow_color)
         if center:
             shadow_rect = text_surface.get_rect(center=(pos[0] + shadow_offset, pos[1] + shadow_offset))
@@ -60,7 +42,6 @@ class GraphicsHelper:
     
     @staticmethod
     def draw_glow_circle(surface, color, pos, radius, glow_radius=None):
-        """Parlayan daire çizer"""
         if glow_radius is None:
             glow_radius = radius * 2
         for r in range(glow_radius, radius - 1, -2):
@@ -72,7 +53,6 @@ class GraphicsHelper:
     
     @staticmethod
     def draw_rounded_rect(surface, color, rect, radius=10, border=0, border_color=None):
-        """Yuvarlatılmış köşeli dikdörtgen çizer"""
         if border > 0 and border_color:
             GraphicsHelper._draw_rounded_rect(surface, border_color, rect, radius)
             inner_rect = pygame.Rect(rect.x + border, rect.y + border,
@@ -83,7 +63,6 @@ class GraphicsHelper:
     
     @staticmethod
     def _draw_rounded_rect(surface, color, rect, radius):
-        """Yuvarlatılmış köşeli dikdörtgen çizer (iç fonksiyon)"""
         if radius <= 0:
             pygame.draw.rect(surface, color, rect)
             return

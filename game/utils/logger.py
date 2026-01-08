@@ -1,25 +1,14 @@
-"""
-Oyun için merkezi logging sistemi
-"""
 import sys
 import logging
 from logging.handlers import RotatingFileHandler
 
 
 class GameLogger:
-    """Oyun için merkezi logging sistemi"""
     _logger = None
     _initialized = False
     
     @classmethod
     def setup(cls, log_level=logging.INFO, log_file='game.log', console_output=True):
-        """Logging sistemini yapılandırır
-        
-        Args:
-            log_level: Log seviyesi (DEBUG, INFO, WARNING, ERROR)
-            log_file: Log dosyası yolu
-            console_output: Konsola da yazdırılsın mı
-        """
         if cls._initialized:
             return cls._logger
         
@@ -59,7 +48,6 @@ class GameLogger:
     
     @classmethod
     def get_logger(cls):
-        """Logger instance'ını döndürür"""
         if not cls._initialized:
             cls.setup()
         return cls._logger
