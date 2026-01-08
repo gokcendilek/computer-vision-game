@@ -1,15 +1,16 @@
-# El Hareketi ile Uçak Oyunu 🎮✈️
+# El Hareketi ile Uçak Oyunu ✈️
 
 Kameradan el hareketlerinizi algılayarak kontrol edebileceğiniz profesyonel bir uçak oyunu.
 
 **Versiyon:** 2.0 (Profesyonel)  
 **Python:** 3.7+  
 **Lisans:** Eğitim amaçlı
+<img width="2770" height="1124" alt="image" src="https://github.com/user-attachments/assets/f7560eba-e11c-4f1a-af25-841deaf1f883" />
 
 ## Özellikler
 
 ### Temel Özellikler
-- 🎯 MediaPipe ile gerçek zamanlı el algılama
+-  MediaPipe ile gerçek zamanlı el algılama
 - ✈️ El hareketleriyle uçak kontrolü (sağ-sol)
 - 🔫 Otomatik ateş sistemi
 - 👾 Çoklu düşman tipleri (normal, fast, zigzag, kamikaze, boss)
@@ -83,12 +84,14 @@ python main.py
 - **↑/↓**: Menüde gezinme
 - **Enter**: Seçimi onayla
 - **ESC**: Çıkış
+<img width="1586" height="1186" alt="image" src="https://github.com/user-attachments/assets/0aa7f29b-c5d0-4f3c-97ab-395b9fd722f9" />
 
 **Oyun:**
 - **El Hareketleri**: Uçağı sağa-sola hareket ettir
 - **P**: Duraklat/Devam
 - **ESC**: Menüye dön
 - **R**: Oyun bittiğinde yeniden başlat
+<img width="1576" height="1096" alt="image" src="https://github.com/user-attachments/assets/2354f65d-17ae-4e8a-be01-30e0d9e9bf5a" />
 
 ## Konfigürasyon
 
