@@ -1,0 +1,39 @@
+"""
+Oyun sabitleri ve enum'lar
+"""
+from enum import Enum
+
+WHITE = (255, 255, 255)
+BLACK = (10, 10, 20)
+DARK_BLUE = (15, 15, 35)
+RED = (255, 60, 60)
+BRIGHT_RED = (255, 100, 100)
+BLUE = (100, 150, 255)
+BRIGHT_BLUE = (150, 200, 255)
+GREEN = (60, 255, 100)
+BRIGHT_GREEN = (100, 255, 150)
+YELLOW = (255, 220, 50)
+GOLD = (255, 200, 0)
+ORANGE = (255, 150, 50)
+PURPLE = (180, 100, 255)
+BRIGHT_PURPLE = (220, 150, 255)
+CYAN = (50, 255, 255)
+BRIGHT_CYAN = (100, 255, 255)
+PINK = (255, 100, 200)
+SILVER = (200, 200, 220)
+
+UI_BG = (20, 25, 40)
+UI_CARD = (30, 35, 55)
+UI_BORDER = (60, 70, 100)
+UI_HOVER = (80, 90, 120)
+UI_TEXT = (220, 230, 255)
+UI_ACCENT = (100, 150, 255)
+
+class GameState(Enum):
+    MENU = 1
+    PLAYING = 2
+    PAUSED = 3
+    GAME_OVER = 4
+    SETTINGS = 5
+    HIGH_SCORES = 6
+

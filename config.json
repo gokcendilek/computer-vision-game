@@ -1,0 +1,99 @@
+{
+  "display": {
+    "game_width": 800,
+    "game_height": 600,
+    "camera_width": 640,
+    "camera_height": 480,
+    "fps": 60,
+    "camera_fps": 30
+  },
+  "gameplay": {
+    "power_up_duration": 300,
+    "power_up_spawn_interval": 600,
+    "base_enemy_spawn_rate": 60,
+    "min_enemy_spawn_rate": 30,
+    "level_score_increment": 100
+  },
+  "player": {
+    "width": 50,
+    "height": 50,
+    "speed": 5,
+    "start_x": 400,
+    "start_y": 500
+  },
+  "bullet": {
+    "width": 5,
+    "height": 15,
+    "speed": 7,
+    "normal_fire_rate": 10,
+    "rapid_fire_rate": 5
+  },
+  "enemies": {
+    "normal": {
+      "width": 45,
+      "height": 45,
+      "speed": 3,
+      "health": 1,
+      "score": 10,
+      "spawn_chance": 0.60
+    },
+    "fast": {
+      "width": 40,
+      "height": 40,
+      "speed": 5,
+      "health": 1,
+      "score": 15,
+      "spawn_chance": 0.10
+    },
+    "zigzag": {
+      "width": 40,
+      "height": 40,
+      "speed": 2,
+      "zigzag_speed": 2,
+      "health": 1,
+      "score": 15,
+      "spawn_chance": 0.10
+    },
+    "kamikaze": {
+      "width": 40,
+      "height": 40,
+      "speed": 4,
+      "health": 1,
+      "score": 20,
+      "spawn_chance": 0.10
+    },
+    "boss": {
+      "width": 70,
+      "height": 70,
+      "speed": 2,
+      "health": 3,
+      "score": 50,
+      "spawn_chance": 0.05
+    }
+  },
+  "powerups": {
+    "width": 30,
+    "height": 30,
+    "speed": 2,
+    "types": ["rapid_fire", "shield", "multi_shot"]
+  },
+  "mediapipe": {
+    "static_image_mode": false,
+    "max_num_hands": 1,
+    "min_detection_confidence": 0.6,
+    "min_tracking_confidence": 0.4
+  },
+  "gesture_smoothing": {
+    "enabled": true,
+    "alpha": 0.85,
+    "min_movement_threshold": 2
+  },
+  "particles": {
+    "star_count": 100,
+    "explosion_particle_count": 30,
+    "sparkle_particle_count": 10
+  },
+  "high_scores": {
+    "max_records": 10
+  }
+}
