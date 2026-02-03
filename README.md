@@ -11,28 +11,28 @@ Kameradan el hareketlerinizi algılayarak kontrol edebileceğiniz profesyonel bi
 
 ### Temel Özellikler
 -  MediaPipe ile gerçek zamanlı el algılama
-- ✈️ El hareketleriyle uçak kontrolü (sağ-sol)
-- 🔫 Otomatik ateş sistemi
-- 👾 Çoklu düşman tipleri (normal, fast, zigzag, kamikaze, boss)
-- 📊 Skor takibi ve seviye sistemi
+-  El hareketleriyle uçak kontrolü (sağ-sol)
+-  Otomatik ateş sistemi
+-  Çoklu düşman tipleri (normal, fast, zigzag, kamikaze, boss)
+-  Skor takibi ve seviye sistemi
 
 ### Gelişmiş Özellikler
-- 💥 Parçacık efektleri ve animasyonlar
-- ⚡ Güçlendirmeler (Kalkan, Hızlı Ateş, Çoklu Ateş)
-- 🎵 Ses efektleri (ateş, patlama, güçlendirme) - Asset + programatik fallback
-- 📈 Yüksek skor kaydı sistemi (JSON)
-- 🎮 Menü sistemi (Başla, Ayarlar, Yüksek Skorlar)
-- ⏸️ Pause özelliği
-- 🧵 Threading ile optimize edilmiş kamera işleme
+-  Parçacık efektleri ve animasyonlar
+-  Güçlendirmeler (Kalkan, Hızlı Ateş, Çoklu Ateş)
+-  Ses efektleri (ateş, patlama, güçlendirme) - Asset + programatik fallback
+-  Yüksek skor kaydı sistemi (JSON)
+-  Menü sistemi (Başla, Ayarlar, Yüksek Skorlar)
+-  Pause özelliği
+-  Threading ile optimize edilmiş kamera işleme
 
 ### Profesyonel Özellikler (v2.0)
-- ⚙️ **Konfigürasyon Sistemi**: JSON tabanlı merkezi ayar yönetimi
-- 🧪 **Test Suite**: 75+ unit test (pytest)
-- 📦 **Asset Management**: Organize asset yapısı ve yönetimi
-- 📝 **Logging Sistemi**: Detaylı log kaydı ve rotasyon
-- 🎨 **Modern UI**: Gradient efektler, glow, shadow efektleri
-- 🔄 **Gesture Smoothing**: EMA (Exponential Moving Average) filtresi ile akıcı kontrol
-- 🏗️ **Modüler Mimari**: Profesyonel klasör yapısı (entities, managers, systems, ui, utils)
+-  **Konfigürasyon Sistemi**: JSON tabanlı merkezi ayar yönetimi
+-  **Test Suite**: 75+ unit test (pytest)
+-  **Asset Management**: Organize asset yapısı ve yönetimi
+-  **Logging Sistemi**: Detaylı log kaydı ve rotasyon
+-  **Modern UI**: Gradient efektler, glow, shadow efektleri
+-  **Gesture Smoothing**: EMA (Exponential Moving Average) filtresi ile akıcı kontrol
+-  **Modüler Mimari**: Profesyonel klasör yapısı (entities, managers, systems, ui, utils)
 
 ## Kurulum
 
